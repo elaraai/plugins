@@ -26,9 +26,27 @@ codex plugin add east-codex-plugin@elaraai-codex
 codex plugin add e3-cloud-codex-plugin@elaraai-codex
 ```
 
+Antigravity (`agy`) does not yet read npm-sourced marketplaces directly, but converts the Claude Code plugin packages automatically. After installing in Claude Code above, import them:
+
+```bash
+agy plugin import claude
+```
+
+Or install directly from npm without Claude Code:
+
+```bash
+for pkg in @elaraai/east-claude-plugin @elaraai/e3-cloud-claude-plugin; do
+  tmp=$(mktemp -d)
+  npm pack "$pkg" --pack-destination "$tmp" --silent \
+    && tar -xzf "$tmp"/*.tgz -C "$tmp" \
+    && agy plugin install "$tmp/package"
+  rm -rf "$tmp"
+done
+```
+
 Each plugin is fetched from npm with your npm client, as the version this catalog pins; nothing is cloned and no script runs. Node.js 22+ on `PATH` is what the plugins need at runtime.
 
-**Updates.** A release of a plugin publishes its package and this catalog moves its pin within the hour (or at once, when the release asks it to). `/plugin marketplace update elaraai`, or `claude plugin update east@elaraai` and `claude plugin update e3-cloud@elaraai`, fetches the new version; turn on auto-update for the marketplace under **Marketplaces** in `/plugin` to receive it without asking. Codex: `codex plugin marketplace upgrade elaraai-codex`, then remove and add the plugin.
+**Updates.** A release of a plugin publishes its package and this catalog moves its pin within the hour (or at once, when the release asks it to). `/plugin marketplace update elaraai`, or `claude plugin update east@elaraai` and `claude plugin update e3-cloud@elaraai`, fetches the new version; turn on auto-update for the marketplace under **Marketplaces** in `/plugin` to receive it without asking. Codex: `codex plugin marketplace upgrade elaraai-codex`, then remove and add the plugin. Antigravity: update in Claude Code and re-run `agy plugin import claude`, or re-run the `npm pack` + `agy plugin install` loop (it replaces the existing installation).
 
 **Pre-releases.** The `beta` branch lists each package's `beta` dist-tag under the names `elaraai-beta` and `elaraai-codex-beta`, so both channels can be registered at once:
 
@@ -36,6 +54,8 @@ Each plugin is fetched from npm with your npm client, as the version this catalo
 claude plugin marketplace add elaraai/plugins#beta
 codex plugin marketplace add elaraai/plugins --ref beta
 ```
+
+For Antigravity, install from `elaraai-beta` in Claude Code and re-run `agy plugin import claude`, or append `@beta` to each package name in the `npm pack` command above.
 
 **Moving from the monorepo marketplace.** If you added `elaraai/east-workspace` (or the old `elaraai/east-plugin`) as a marketplace, it is also named `elaraai`, and one name registers once: remove it first.
 
