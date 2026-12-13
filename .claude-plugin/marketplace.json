@@ -12,10 +12,10 @@
       "source": {
         "source": "npm",
         "package": "@elaraai/east-claude-plugin",
-        "version": "1.0.133"
+        "version": "1.0.134"
       },
       "description": "East programming language ecosystem - types, expressions, Node.js/Python runtimes, UI components, and durable execution: skills, example search, search-first hooks and East diagnostics",
-      "version": "1.0.133",
+      "version": "1.0.134",
       "author": {
         "name": "Elara AI",
         "email": "support@elara.ai",
@@ -38,10 +38,10 @@
       "source": {
         "source": "npm",
         "package": "@elaraai/e3-cloud-claude-plugin",
-        "version": "1.1.28"
+        "version": "1.1.29"
       },
       "description": "e3 cloud - apps for hosted e3 workspaces with @elaraai/e3-cloud-ui, the e3-cloud CLI and @elaraai/e3-cloud-client: skills, example search and the search-first hooks",
-      "version": "1.1.28",
+      "version": "1.1.29",
       "author": {
         "name": "Elara AI",
         "email": "support@elara.ai",
